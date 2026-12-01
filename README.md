@@ -9,6 +9,7 @@ Motion graphics campaign built with **Remotion + React**, rendered with FFmpeg (
 | `zenov_trucking_market_update_square.mp4` | 1:1 | 1080×1080, 30 fps, 45 s, H.264 (CRF 16) + AAC 320k |
 | `zenov_trucking_market_update_reel.mp4` | 9:16 | 1080×1920, 30 fps, 45 s, H.264 (CRF 16) + AAC 320k |
 | `zenov_trucking_market_update_thumbnail.png` | 9:16 | 1080×1920 PNG reel cover |
+| `zenov_trucking_market_update_thumbnail_square.png` | 1:1 | 1080×1080 PNG feed cover |
 
 ## Commands
 

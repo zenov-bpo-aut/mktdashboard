@@ -6,7 +6,7 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "audio": "node scripts/make-audio.mjs",
-    "render": "node scripts/render-all.mjs square thumb && node scripts/render-verified.mjs Reel out/zenov_trucking_market_update_reel.mp4",
+    "render": "node scripts/render-all.mjs square thumb thumbsq && node scripts/render-verified.mjs Reel out/zenov_trucking_market_update_reel.mp4",
     "render:verified": "node scripts/render-verified.mjs",
     "remux-audio": "bash scripts/remux-audio.sh"
   },

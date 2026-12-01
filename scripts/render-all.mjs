@@ -43,6 +43,11 @@ if (want('thumb')) {
   await renderStill({...common, composition, output: path.join(out, 'zenov_trucking_market_update_thumbnail.png'), imageFormat: 'png'});
   console.log('thumbnail done');
 }
+if (want('thumbsq')) {
+  const composition = await selectComposition({...common, id: 'ThumbnailSquare'});
+  await renderStill({...common, composition, output: path.join(out, 'zenov_trucking_market_update_thumbnail_square.png'), imageFormat: 'png'});
+  console.log('square thumbnail done');
+}
 if (args.includes('stills')) {
   // QA contact frames
   const frames = (process.env.FRAMES || '75,140,240,320,400,520,640,760,900,1040,1110,1300').split(',').map(Number);
