@@ -219,9 +219,9 @@ export const HighwaySide: React.FC<{horizon?: number; truckWidth?: number; truck
           <SemiSide width={tw} wheelAngle={f * 24} />
         </div>
         {/* foreground guardrail */}
-        <div style={{position: 'absolute', left: 0, right: 0, top: H - (H - roadY) * 0.28, height: 14, background: 'linear-gradient(180deg, #4B5870, #232B3A)', filter: 'blur(1.5px)'}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: H - (H - roadY) * 0.28, height: 16, background: 'linear-gradient(180deg, rgba(75,88,112,0) 0%, #4B5870 25%, #232B3A 80%, rgba(35,43,58,0) 100%)'}} />
         {Array.from({length: Math.ceil(W / 160) + 2}).map((_, i) => (
-          <div key={i} style={{position: 'absolute', left: mod(-f * speed * 1.5 + i * 160, W + 160) - 80, top: H - (H - roadY) * 0.28 - 4, width: 14, height: (H - roadY) * 0.3, background: '#1B2230', filter: 'blur(3px)'}} />
+          <div key={i} style={{position: 'absolute', left: mod(-f * speed * 1.5 + i * 160, W + 160) - 80, top: H - (H - roadY) * 0.28 - 4, width: 14, height: (H - roadY) * 0.3, background: 'linear-gradient(90deg, rgba(27,34,48,0), #1B2230 35%, #1B2230 65%, rgba(27,34,48,0))'}} />
         ))}
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(2,11,28,0.25), transparent 35%, transparent 70%, rgba(2,11,28,0.6))'}} />

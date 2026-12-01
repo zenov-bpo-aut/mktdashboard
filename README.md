@@ -15,7 +15,8 @@ Motion graphics campaign built with **Remotion + React**, rendered with FFmpeg (
 ```bash
 npm install
 npm run audio          # regenerate the soundtrack + SFX (scripts/make-audio.mjs)
-npm run render         # render all three deliverables into ./out
+npm run render         # render all three deliverables into ./out (reel uses the glitch-verified pipeline)
+npm run remux-audio    # swap a regenerated soundtrack into the rendered MP4s without re-rendering video
 npm run studio         # open Remotion Studio to preview / tweak
 node scripts/render-all.mjs stills   # QA frames into out/qa
 ```
@@ -58,3 +59,12 @@ To use licensed clips, drop MP4s into `public/footage/` and set their names in `
 
 All figures are in `src/content.ts` and attributed on-screen to DAT. Verify against DAT's original
 weekly report before publishing. See the note on the Scene 4 explanation line in `content.ts`.
+
+## Notes
+
+- **Audio:** original soundtrack synthesised by `scripts/make-audio.mjs` (no licensing needed). Transition
+  whoosh sounds were removed on request; remaining SFX are the opening impact, counter ticks, pops, list
+  "dings", risers and the logo shimmer, all timed from `src/timeline.json`.
+- **Glitch-safe rendering:** headless Chromium occasionally returns a corrupted (tiled) capture for 9:16
+  frames. `scripts/render-verified.mjs` renders an image sequence, automatically detects those frames,
+  re-renders them, and only then encodes with FFmpeg, so the delivered reel is verified frame by frame.

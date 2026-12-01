@@ -156,6 +156,7 @@ const svfNoise = (t0, dur, freqFn, envFn, amp, panFn = () => 0, q = 0.6, send = 
     add(i0 + j, v * gl, v * gr, send);
   }
 };
+// Transition whooshes removed per client feedback (helper kept for reuse).
 const whoosh = (t, amp = 0.55) =>
   svfNoise(t - 0.42, 0.85, (u) => 300 + 4200 * Math.sin(Math.PI * Math.min(1, u * 1.1)) ** 2, (u) => Math.sin(Math.PI * u) ** 2, amp, (u) => -0.8 + 1.6 * u, 0.5, 0.3);
 const riser = (t, len, amp = 0.25) => svfNoise(t - len, len, (u) => 200 + 5000 * u * u, (u) => u ** 2.2, amp, () => 0, 0.4, 0.4);
@@ -242,8 +243,6 @@ for (let t = arpStart; t < OUTRO - 0.01; t += BEAT / 4) {
 const C = tl.cues;
 impact(0.02, 0.85);
 riser(sec(tl.scenes.bigNumber[0]), 1.6, 0.18);
-tl.wipes.forEach((w) => whoosh(sec(w)));
-whoosh(sec(C.arrowDraw) + 0.4, 0.3);
 for (let fr = C.counterStart; fr <= C.counterEnd; fr += 2) {
   const p = (fr - C.counterStart) / (C.counterEnd - C.counterStart);
   if (p < 0.85 || (fr - C.counterStart) % 4 === 0) tick(sec(fr), 0.06 * (1 - p * 0.4));
@@ -259,7 +258,6 @@ for (let i = 0; i < 6; i++) {
   pop(sec(C.tipStart + i * C.tipGap), 0.08);
   ding(sec(C.tipStart + i * C.tipGap + 8), 0.06);
 }
-whoosh(sec(tl.scenes.brand[0]) + 0.5, 0.25);
 riser(sec(C.closeReveal), 2.2, 0.22);
 impact(sec(C.logoReveal), 0.75);
 shimmer(sec(C.logoReveal) + 0.05);
