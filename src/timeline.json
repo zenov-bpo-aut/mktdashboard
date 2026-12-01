@@ -1,0 +1,33 @@
+{
+  "fps": 30,
+  "durationInFrames": 1350,
+  "scenes": {
+    "hook": [0, 150],
+    "bigNumber": [150, 330],
+    "breakdown": [330, 540],
+    "why": [540, 780],
+    "tips": [780, 1050],
+    "brand": [1050, 1350]
+  },
+  "wipes": [150, 330, 540, 780, 1050, 1140],
+  "cues": {
+    "arrowDraw": 6,
+    "headline": 14,
+    "counterStart": 165,
+    "counterEnd": 210,
+    "changePop": 216,
+    "cardStart": 345,
+    "cardGap": 12,
+    "stripStart": 430,
+    "stripGap": 12,
+    "barStart": 592,
+    "barGap": 14,
+    "whyText": 660,
+    "tipStart": 822,
+    "tipGap": 24,
+    "brandHeadline": 1064,
+    "closeReveal": 1140,
+    "logoReveal": 1146,
+    "finalMessage": 1236
+  }
+}

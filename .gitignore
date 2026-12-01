@@ -1,0 +1,4 @@
+node_modules/
+out/qa/
+out/render.log
+.remotion/
